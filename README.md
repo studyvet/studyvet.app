@@ -4,10 +4,4 @@ Página pública do StudyVet Plantão, simulador de plantão veterinário. O vis
 
 Endereço: https://studyvet.github.io/studyvet.app/
 
-## Arquivos
-
-- `index.html`: a página inteira (simulador em modo "caso grátis"), sem dependências além das fontes do Google Fonts.
-- `og.png`: imagem de prévia quando o link é compartilhado.
-- `.nojekyll`: faz o GitHub Pages servir os arquivos como estão.
-
 O conteúdo clínico e as doses do simulador são referências educacionais.
