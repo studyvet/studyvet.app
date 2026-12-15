@@ -7001,24 +7001,26 @@ function cssDemo() {
   st.textContent = `
 .demo{max-width:640px;margin:0 auto;padding:28px 0 48px;display:flex;flex-direction:column;gap:18px}
 .demo-topo{display:flex;align-items:center;gap:16px}
+.demo-topo svg{flex:none;border-radius:16px;box-shadow:0 0 0 1px rgba(127,227,176,.25)}
 .demo-topo h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em}
 .demo-topo p{margin:4px 0 0;color:var(--mute);font-weight:600}
-.demo-hero{background:#111827;color:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.demo-hero{background:#111827;color:#fff;border:1px solid rgba(127,227,176,.22);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .demo-hero .rot{font-size:12px;font-weight:800;letter-spacing:.12em;color:#7FE3B0}
 .demo-hero h2{margin:0;font-size:26px;line-height:1.2;color:#fff}
 .demo-hero .vit{font-family:var(--mono,monospace);color:#7FE3B0;font-size:14px}
 .demo-hero .btn{align-self:flex-start;background:#7FE3B0;color:#111827;border:0;font-weight:800;font-size:17px;padding:13px 22px;border-radius:14px}
 .demo-passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.demo-passos div{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:14px;font-size:14px;line-height:1.4}
+.demo-passos div{background:var(--pane,#fff);color:var(--ink);border:1px solid var(--sep,#e5e7eb);border-radius:16px;padding:14px;font-size:14px;line-height:1.4}
 .demo-passos b{display:block;margin-bottom:4px;font-size:15px}
 .demo-rod{font-size:13px;color:var(--mute);text-align:center}
 .demo-rod a{color:inherit}
-.demo-cta{background:#111827;color:#fff;border-radius:20px;padding:20px;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
+.demo-cta{background:#111827;color:#fff;border:1px solid rgba(127,227,176,.22);border-radius:20px;padding:20px;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
 .demo-cta h2{margin:0;color:#fff;font-size:22px}
 .demo-cta ul{margin:0;padding-left:18px;line-height:1.5;color:#D1D5DB}
 .demo-cta .lin{display:flex;flex-wrap:wrap;gap:10px}
 .demo-cta a.pri{background:#7FE3B0;color:#111827;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:12px}
 .demo-cta a.sec{color:#fff;border:1px solid #374151;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:600}
+html[data-demo] #chatFab,html[data-demo] #chatBarra,html[data-demo] #chatP,html[data-demo] #btnAbrirChat,html[data-demo] #fichaAsk{display:none!important}
 @media (max-width:560px){.demo-passos{grid-template-columns:1fr}.demo-topo h1{font-size:26px}}`;
   document.head.appendChild(st);
 }
@@ -7051,10 +7053,12 @@ function telaDemo() {
 }
 
 if (DEMO) {
+  if (!window.claude) document.documentElement.setAttribute('data-demo', ''); cssDemo();
   telaInicio = function () { telaDemo(); };
   const _debDemo = telaDebrief;
   telaDebrief = function (...a) {
     const r = _debDemo.apply(this, a); cssDemo();
+    $('#revOk')?.closest('.blk,section')?.setAttribute('hidden', '');
     const t = $('#tela'); if (!t || $('#demoCta')) return r;
     const n = CASOS.length, tr = trilhasNomes();
     const box = document.createElement('section'); box.className = 'demo-cta'; box.id = 'demoCta';
