@@ -62,14 +62,16 @@ export function decidir(p: any, agora = Date.now()) {
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok");
   const bruto = new Uint8Array(await req.arrayBuffer());
-  const token = Deno.env.get("KIWIFY_TOKEN") ?? "";
-  const recebida = new URL(req.url).searchParams.get("signature") ?? "";
-  const ok = token.length >= 16 && iguais(await hmacSha1Hex(token, bruto), recebida.toLowerCase());
+  const token = (Deno.env.get("KIWIFY_TOKEN") ?? "").trim();
+  const recebida = (new URL(req.url).searchParams.get("signature") ?? "").trim().toLowerCase();
+  const ok = token.length >= 8 && iguais(await hmacSha1Hex(token, bruto), recebida);
+  // Diagnóstico sem revelar o token: só tamanhos.
+  const diag = ok ? "" : ` [token ${token.length} car., assinatura ${recebida.length} car.]`;
 
   let p: any = null;
   try { p = JSON.parse(new TextDecoder().decode(bruto)); } catch { /* corpo inválido */ }
   const d = p ? decidir(p) : null;
-  await db.from("webhook_log").insert({ assinatura_ok: ok, evento: d?.evento ?? "json invalido", email: d?.email || null, corpo: p });
+  await db.from("webhook_log").insert({ assinatura_ok: ok, evento: (d?.evento ?? "json invalido") + diag, email: d?.email || null, corpo: p });
   if (!ok) return new Response("assinatura invalida", { status: 401 });
   if (!d || !d.email || !d.status) return new Response("ignorado");
 
