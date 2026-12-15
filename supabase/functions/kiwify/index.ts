@@ -38,7 +38,8 @@ export function decidir(p: any, agora = Date.now()) {
   const plano = pega(p, "Subscription.plan.name", "Product.product_name");
   const ate = pega(p, "Subscription.customer_access.access_until");
   const temAcesso = pega(p, "Subscription.customer_access.has_access");
-  const ateIso = ate ? new Date(ate).toISOString() : null;
+  const ateData = ate ? new Date(ate) : null;
+  const ateIso = ateData && !isNaN(ateData.getTime()) && ateData.getTime() > Date.UTC(2020, 0, 1) ? ateData.toISOString() : null;
   const agoraIso = new Date(agora).toISOString();
 
   switch (evento) {
@@ -87,12 +88,12 @@ Deno.serve(async (req) => {
   if (d.plano) linha.plano = d.plano;
   if (d.assinatura) linha.assinatura_id = d.assinatura;
 
-  if (d.expira_em) {
-    const { error } = await db.from("acessos").upsert(linha);
-    if (error) return new Response("erro", { status: 500 });
-  } else {
-    const { error } = await db.from("acessos").update(linha).eq("email", d.email);
-    if (error) return new Response("erro", { status: 500 });
+  const { error } = d.expira_em
+    ? await db.from("acessos").upsert(linha)
+    : await db.from("acessos").update(linha).eq("email", d.email);
+  if (error) {
+    await db.from("webhook_log").insert({ assinatura_ok: ok, evento: "ERRO ao gravar acesso: " + error.message, email: d.email, corpo: null });
+    return new Response("erro", { status: 500 });
   }
   return new Response("ok");
 });
