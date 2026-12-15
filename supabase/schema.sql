@@ -48,3 +48,9 @@ drop policy if exists "baixar app com acesso" on storage.objects;
 create policy "baixar app com acesso" on storage.objects
   for select to authenticated
   using (bucket_id = 'app' and public.tem_acesso());
+
+-- Projetos novos do Supabase não dão essas permissões sozinhos.
+grant usage on schema public to service_role, authenticated, anon;
+grant all on public.acessos, public.webhook_log to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant select on public.acessos to authenticated;
