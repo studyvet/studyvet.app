@@ -309,7 +309,7 @@ pre.schema{background:var(--fill2);border-radius:var(--r-md);padding:14px;overfl
 
 /* ---------- RCP ---------- */
 .rcp{position:fixed;inset:0;z-index:35;background:light-dark(rgba(242,242,245,.6),rgba(28,28,30,.62));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) 14px 28px;animation:fade .3s var(--ease)}
-.rcp-box{border-radius:var(--r-xl);max-width:800px;margin:0 auto;padding:22px;background:var(--glass3);box-shadow:0 0 0 .5px var(--hair),0 0 0 4px var(--redbg),var(--sh3);animation:abre .5s var(--spring)}
+.rcp-box{position:relative;border-radius:var(--r-xl);max-width:800px;margin:0 auto;padding:22px;background:var(--glass3);box-shadow:0 0 0 .5px var(--hair),0 0 0 4px var(--redbg),var(--sh3);animation:abre .5s var(--spring)}
 .rcp-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:14px}
 .rcp-cab h2{color:var(--red);font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
 .rcp-cab h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--redbg);animation:bate 1s var(--ease) infinite}
@@ -689,6 +689,9 @@ button.link{background:none;border:0;padding:0;color:var(--acc);font:inherit;tex
 .mm-it b{font-family:var(--mono);font-size:17px}.mm-it i{font-style:normal;font-size:10px;margin-left:3px;opacity:.7}.mm-it em{display:block;font-style:normal;font-size:9.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mm-fc{color:#5ee08a}.mm-sp{color:#5cc8f0}.mm-pa{color:#f05c5c}.mm-et{color:#f0d25c}.mm-fr{color:#e8e8e8}.mm-t{color:#c79cf5}
 .btn-encerrar{color:#9b1c14}.btn-encerrar.conf{background:#9b1c14;color:#fff}
+.rcp-x{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:none;border-radius:17px;background:var(--redbg);color:var(--red);font-size:18px;line-height:1;font-weight:700;cursor:pointer}
+.rcp-x .rcp-x-txt{display:none;font-size:13px;font-weight:600}
+.rcp-x.conf{background:#9b1c14;color:#fff}.rcp-x.conf .rcp-x-txt{display:inline}
 @media (max-width:700px){.rcp-mon>canvas,.rcp-mon>.rcp-multi,.rcp-mon>.rcp-dados{grid-column:1;grid-row:auto}.rcp-multi{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .presc-sug,.fila-iv{margin:8px 0;padding:10px 12px;border-radius:var(--r-md,12px);background:light-dark(#fff7e0,#3a3220);box-shadow:0 0 0 .5px var(--hair)}
 .presc-sug>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0}.presc-sug span{flex:1 1 220px;font-size:.9rem}
