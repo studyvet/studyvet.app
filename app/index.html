@@ -346,7 +346,7 @@ pre.schema{background:var(--fill2);border-radius:var(--r-md);padding:14px;overfl
 .uti-gaso td{padding:4px 6px;border-bottom:1px solid var(--hair)}.uti-gaso td.num{font-family:var(--mono);text-align:right;white-space:nowrap}.uti-gaso td i{font-style:normal;color:var(--mute);font-size:11px}
 .uti-gaso tr.g-alt td{background:rgba(255,159,10,.1)}.uti-gaso tr.g-alt td.num{color:#ff9f0a;font-weight:600}
 /* tutorial */
-.uti-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 32px));z-index:60;background:var(--card,#fff);border:1px solid var(--hair);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.32);padding:16px 18px}
+.uti-tut{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 32px));z-index:60;background:var(--glass3);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--hair);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.32);padding:16px 18px;max-height:min(58vh,440px);overflow:auto;overscroll-behavior:contain}
 .uti-tut h3{margin:6px 0 6px;font-size:16px;color:var(--ink)}.uti-tut p{margin:0 0 10px;font:14px/1.5 var(--font);color:var(--ink)}
 .ut-cab{display:flex;align-items:center;justify-content:space-between}
 .ut-passo{font:700 11px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#5ac8fa}
@@ -368,7 +368,7 @@ pre.schema{background:var(--fill2);border-radius:var(--r-md);padding:14px;overfl
 .uti-resumo{display:flex;flex-wrap:wrap;gap:8px 16px}.uti-resumo span{font:500 13px var(--font);color:var(--mute)}.uti-resumo b{font-family:var(--mono);color:var(--ink)}
 .deb-bons .corpo ul,.deb-lac .corpo ul{margin:0;padding-left:18px;display:grid;gap:5px;font:14px/1.45 var(--font)}
 .deb-bons li{color:#1f9d55}.deb-lac li{color:var(--ink)}
-@media(max-width:980px){.uti{grid-template-columns:1fr}.uti-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.uti{grid-template-columns:1fr}.uti-grid{grid-template-columns:1fr 1fr}.uti-tut{max-height:40vh}#tela:has(.uti-tut) .uti{padding-bottom:52vh}}
 .rcp-dados{display:grid;gap:8px;align-content:start;min-width:140px}
 .rcp-dados small{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
 .rcp-dados b{font-family:var(--mono);font-size:14px}
