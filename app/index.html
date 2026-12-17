@@ -656,10 +656,11 @@ button.link{background:none;border:0;padding:0;color:var(--acc);font:inherit;tex
   .caso .abas[role=tablist]{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;border-radius:0;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;
     padding:7px 8px max(7px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:var(--pane)!important;box-shadow:0 -.5px 0 var(--sep)}
   .caso .abas[role=tablist]::-webkit-scrollbar{display:none}
+  .caso .abas[role=tablist].rola-mais{-webkit-mask-image:linear-gradient(90deg,#000,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000,#000 calc(100% - 26px),transparent)}
   .caso .abas[role=tablist] button{flex:none;white-space:nowrap;min-height:40px}
   .barra .tempo-mob{display:flex;order:5;flex-basis:100%;gap:8px}
   .barra .tempo-mob .btn{flex:1;min-height:36px;font-size:13px}
-  .caso{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .caso{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   .chat-fab{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important;width:46px!important;height:46px!important}
   .toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   /* exames */
@@ -689,6 +690,10 @@ button.link{background:none;border:0;padding:0;color:var(--acc);font:inherit;tex
 .mm-it b{font-family:var(--mono);font-size:17px}.mm-it i{font-style:normal;font-size:10px;margin-left:3px;opacity:.7}.mm-it em{display:block;font-style:normal;font-size:9.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mm-fc{color:#5ee08a}.mm-sp{color:#5cc8f0}.mm-pa{color:#f05c5c}.mm-et{color:#f0d25c}.mm-fr{color:#e8e8e8}.mm-t{color:#c79cf5}
 .btn-encerrar{color:#9b1c14}.btn-encerrar.conf{background:#9b1c14;color:#fff}
+.deb-resumo{margin:14px 0;padding:15px 18px;border-radius:var(--r-md);background:var(--accbg);box-shadow:0 0 0 .5px var(--hair)}
+.deb-resumo h2{margin:0 0 8px;font-size:16px;color:var(--ink)}
+.deb-resumo p{margin:5px 0}.deb-resumo .dr-foco{font-weight:600}
+.deb-resumo .dr-mais{margin-top:6px}.deb-resumo .dr-mais ul{margin:3px 0 0;padding-left:18px}.deb-resumo .dr-mais li{margin:2px 0}
 .rcp-x{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:none;border-radius:17px;background:var(--redbg);color:var(--red);font-size:18px;line-height:1;font-weight:700;cursor:pointer}
 .rcp-x .rcp-x-txt{display:none;font-size:13px;font-weight:600}
 .rcp-x.conf{background:#9b1c14;color:#fff}.rcp-x.conf .rcp-x-txt{display:inline}
